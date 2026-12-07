@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Content-Based Archiving System</title>
+<meta property="og:title" content="Smart Content-Based Archiving System"><meta property="og:description" content="Search inside documents, PDFs and scanned images, not just folders. Tags, versions and access levels."><meta property="og:image" content="https://raw.githubusercontent.com/Anas379110/Smart-Content-Based-Archiving-System/main/backend/app/static/preview.png"><meta property="og:type" content="website">
+<style>body{font-family:system-ui;margin:0;background:#f4f6fa;color:#1c2333}header{background:#1c2f55;color:#fff;padding:16px 24px}main{max-width:900px;margin:auto;padding:20px}
+.p{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px}input,select,button{padding:8px;font:inherit;margin:3px}button{background:#3b6fd4;color:#fff;border:0;border-radius:6px;cursor:pointer}
+.r{border-bottom:1px solid #e5e8ef;padding:8px 0}.t{display:inline-block;background:#e6edff;border-radius:10px;padding:1px 8px;font-size:12px;margin-right:4px}small{color:#667}</style></head><body>
+<header><b>Smart Content-Based Archiving System</b></header><main>
+<div class="p"><input id="q" placeholder="Search inside documents" size="34"><input id="tag" placeholder="tag"><button onclick="go()">Search</button><div id="n"><small></small></div><div id="res"></div></div>
+<div class="p"><b>Add a document</b> <small>(admin token required)</small><br>
+<input id="tok" type="password" placeholder="admin token"><input type="file" id="f"><input id="ti" placeholder="title"><input id="tg" placeholder="tags, comma separated"><select id="ac"><option>public</option><option>restricted</option></select><button onclick="up()">Upload</button><div id="msg"></div></div>
+</main><script>
+const H=()=>({'X-Admin-Token':document.getElementById('tok').value});
+async function go(){const q=encodeURIComponent(document.getElementById('q').value),t=encodeURIComponent(document.getElementById('tag').value);
+const r=await (await fetch(`/api/search?q=${q}&tag=${t}`,{headers:H()})).json();
+document.querySelector('#n small').textContent=r.count+' result(s)';
+document.getElementById('res').innerHTML=r.results.map(d=>`<div class="r"><b>${esc(d.title)}</b> <small>${d.source} · v${d.versions} · ${d.access}</small><br>${d.tags.map(x=>`<span class="t">${esc(x)}</span>`).join('')}<div>${esc(d.snippet)}</div></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function up(){const f=document.getElementById('f').files[0];if(!f){return}const d=new FormData();d.append('file',f);d.append('title',document.getElementById('ti').value);d.append('tags',document.getElementById('tg').value);d.append('access',document.getElementById('ac').value);
+const r=await fetch('/api/documents',{method:'POST',body:d,headers:H()});document.getElementById('msg').textContent=r.ok?'Saved':'Error '+r.status;go()}
+go();</script></body></html>

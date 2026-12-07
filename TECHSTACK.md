@@ -1,9 +1,2 @@
-# 🛠️ Technologies Used — Smart Content-Based Archiving System
-
-- Python
-- FastAPI
-- Elasticsearch
-- Tesseract OCR
-- MinIO
-- React
-- Docker
+# Tech stack
+Python 3.12, FastAPI, SQLAlchemy, PostgreSQL full-text search (SQLite for local runs), pypdf, Tesseract OCR, plain HTML/JS front end, Docker.

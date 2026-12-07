@@ -1,20 +1,28 @@
 # Smart Content-Based Archiving System
-**Smart Content-Based Archiving System** · Category: Commercial platform
 
-> Project overview document (specifications and technologies) — source code is not included.
+An archive you search by what is inside the documents, not by folder. Text files, PDFs and scanned images are read on upload (PDF text layer, Tesseract OCR for images), stored with versions and tags, and searched by content.
 
-## Project summary
-An archiving system that searches inside texts, fields, and attachments rather than just folders, which saves significant time in offices.
+Live: https://smart-archiving-system.onrender.com/
 
-## Highlights
-- Full-text search within documents and attachments
-- Indexing of scanned files via OCR
-- Tags, versioning, and access control
+## What is built
+- Upload `.txt`, `.pdf` and image files (png, jpg, tiff, bmp), max 5 MB
+- Full-text search inside the extracted content (PostgreSQL full-text search, with highlighted snippets)
+- OCR for scanned images through Tesseract
+- Tags and tag filter
+- Versioning: uploading to an existing document adds a new version, search uses the latest
+- Access levels: `public` and `restricted`; restricted documents show only with the admin token
+- Uploading requires the admin token (`X-Admin-Token` header, set via `ADMIN_TOKEN`)
+- Small web page for search and upload, JSON API under `/api`
+- Sample documents load on first start
 
-## Role
-Business Platforms Developer: requirements analysis and building the system, admin panel, database, and reports.
+## Run
+```
+cd backend
+pip install -r requirements.txt
+ADMIN_TOKEN=choose-one uvicorn app.main:app
+```
+Or `docker compose up --build`. Set `DATABASE_URL` for PostgreSQL; without it SQLite is used.
 
-## Technologies used
-Python, FastAPI, Elasticsearch, Tesseract OCR, MinIO, React, Docker
-
-Details in [TECHSTACK.md](./TECHSTACK.md).
+## Stack
+Python, FastAPI, SQLAlchemy, PostgreSQL, Tesseract OCR, Docker.
+Elasticsearch, MinIO and React are not part of this version.
